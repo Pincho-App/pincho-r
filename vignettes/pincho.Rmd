@@ -1,0 +1,109 @@
+---
+title: "Get started with pincho"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Get started with pincho}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>",
+  eval = FALSE
+)
+```
+
+## Installation
+
+Install from GitHub:
+
+```{r}
+remotes::install_github("Pincho-App/pincho-r")
+```
+
+## Setup
+
+Get your API token from the Pincho app: **Settings -> Help -> copy token**.
+
+Set it as an environment variable (recommended). Add to your `~/.Renviron`:
+
+```
+PINCHO_TOKEN=your-token-here
+```
+
+Then restart R.
+
+## Send a notification
+
+```{r}
+library(pincho)
+
+client <- pincho()
+client$send(
+  title = "Build Complete",
+  message = "All 142 tests passed in 3.2s"
+)
+```
+
+## Send with full options
+
+```{r}
+client$send(
+  title = "Deploy Complete",
+  message = "Version 1.2.3 deployed to production",
+  type = "deployment",
+  tags = c("production", "backend"),
+  image_url = "https://example.com/success.png",
+  action_url = "https://example.com/deploy/123"
+)
+```
+
+## AI-powered notifications
+
+Let the API generate a structured notification from free-form text:
+
+```{r}
+response <- client$notifai(text = "deployment finished, v2.1.3 is live on prod")
+response$notification$title
+#> "Deploy Complete"
+response$notification$message
+#> "Version 2.1.3 has been deployed to production"
+```
+
+## Encrypted notifications
+
+Encrypt sensitive content with AES-128-CBC:
+```{r}
+client$send(
+  title = "Security Alert",
+  message = "Credential rotation complete for prod-db",
+  type = "security",
+  encryption_password = "shared-password"
+)
+```
+
+Title, message, and URLs are encrypted. Type and tags stay visible for filtering.
+
+## Error handling
+
+```{r}
+tryCatch(
+  client$send(title = "Test"),
+  pincho_auth_error = function(e) message("Bad token"),
+  pincho_rate_limit_error = function(e) message("Rate limited"),
+  pincho_error = function(e) message("Error: ", conditionMessage(e))
+)
+```
+
+## Rate limit monitoring
+
+```{r}
+client$send(title = "Alert", message = "Test")
+
+rl <- client$last_rate_limit
+if (!is.null(rl)) {
+  cat(sprintf("Remaining: %d/%d\n", rl$remaining, rl$limit))
+}
+```

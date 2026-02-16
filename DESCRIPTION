@@ -1,0 +1,28 @@
+Package: pincho
+Title: Official Client for the 'Pincho' Push Notification API
+Version: 1.0.0
+Authors@R:
+    person("Carlos", "Manzanedo Rueda", , "carlos@pincho.app",
+           role = c("aut", "cre", "cph"))
+Description: Send push notifications from R to your mobile devices via the
+    'Pincho' API <https://pincho.app>. Supports standard and AI-powered
+    notifications, automatic retries with exponential backoff, rate limit
+    handling, tag normalization, and AES-128-CBC end-to-end encryption.
+License: MIT + file LICENSE
+URL: https://github.com/Pincho-App/pincho-r, https://pincho.app
+BugReports: https://github.com/Pincho-App/pincho-r/issues
+Imports:
+    httr2 (>= 1.0.0),
+    openssl,
+    R6,
+    rlang (>= 1.1.0)
+Suggests:
+    httptest2,
+    knitr,
+    rmarkdown,
+    testthat (>= 3.0.0)
+Encoding: UTF-8
+Roxygen: list(markdown = TRUE)
+RoxygenNote: 7.3.0
+VignetteBuilder: knitr
+Config/testthat/edition: 3

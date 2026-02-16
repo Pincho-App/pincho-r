@@ -1,0 +1,8 @@
+^\.github$
+^CLAUDE\.md$
+^CONTRIBUTING\.md$
+^LICENSE\.md$
+^docs$
+^examples$
+^\.Rproj\.user$
+^.*\.Rproj$
